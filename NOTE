@@ -1,0 +1,9 @@
+1. Tìm kiếm phường(xã) theo API
+https://nominatim.openstreetmap.org/search?q={q}&format=jsonv2
+- trong đó {q} là tên phường xã muốn tìm kiếm
+- Response: Chứa trường osm_id (số nguyên), osm_type (W,R,...)
+
+2. Tìm kiếm thông tin chi tiết phường (xã) theo API
+https://nominatim.openstreetmap.org/details?osmtype=R&osmid=19301119&format=json
+
+- trong đó thông tin osmtype và osmid lấy từ kết quả API search

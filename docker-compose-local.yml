@@ -1,0 +1,15 @@
+#version: '3.2'
+
+services:
+  backend:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - "5000:80"
+    volumes:
+      - ~/.composer-docker/cache:/root/.composer/cache:delegated
+      - ./:/app
+#    env_file:
+#      - .env
+    container_name: geo-vn-sandbox
