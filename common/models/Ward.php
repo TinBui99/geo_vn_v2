@@ -42,32 +42,25 @@ class Ward extends BaseGeoModel
         $apiClient = \Yii::$app->wardApiClient;
         $data = $apiClient->getAsCity($city_name);
 
+//        VarDumper::dump($data['data'],10,true);die();
         try{
             $result = array_map(function ($item) {
                 $ward = new self();
                 $ward->setAttributes([
-//                'province' => $item['province'],
-                    'id' => $item['id'],
+                    'province' => $item['province'],
+                    'id' =>  $item['id'],
                     'wards' => $item['wards'],
                 ]);
                 return $ward;
-            }, $data['data']);
+            }, [$data['data']]);
 
 
         } catch (\Exception $e) {
 //            var_dump(1);die();
-//            VarDumper::dump($e->getMessage(),10,true);
+            VarDumper::dump($e->getMessage(),10,true);die();
         }
 
 //        VarDumper::dump($result,10,true);die();
-        return array_map(function ($item) {
-            $ward = new self();
-            $ward->setAttributes([
-//                'province' => $item['province'],
-                'id' => $item['id'],
-                'wards' => $item['wards'],
-            ]);
-            return $ward;
-        }, $data['data']);
+        return $result;
     }
 }

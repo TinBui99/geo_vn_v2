@@ -67,7 +67,7 @@ AppAsset::register($this);
     <footer class="footer">
         <div class="container">
             <p>&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></p>
-            <p><?= Yii::powered() ?></p>
+<!--            <p>--><?php //= Yii::powered() ?><!--</p>-->
         </div>
     </footer>
 
