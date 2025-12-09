@@ -13,7 +13,7 @@ class ProvinceApiClient extends ApiClient
         return $this->get('/', ['depth' => $depth]);
     }
 
-    public function getProvince($code, $depth = 1)
+    public function getOneProvince($code, $depth = 1)
     {
         $this->restrictDepth($depth);
         return $this->get("/p/{$code}", ['depth' => $depth]);

@@ -22,26 +22,15 @@ class Province extends BaseGeoModel
         ]);
     }
 
-    public static function fetchAll($params = [])
-    {
-        $apiClient = \Yii::$app->provinceApiClient;
-        $depth = $params['depth'] ?? 1;
-        $data = $apiClient->getProvinces($depth);
-//        VarDumper::dump($data,10,true);die();
-        return array_map(function ($item) {
-            $province = new self();
-            $province->setAttributes($item);
-            return $province;
-        }, $data);
-    }
 
-    public static function fetchOne($code, $params = [])
-    {
-        $apiClient = \Yii::$app->provinceApiClient;
-        $depth = $params['depth'] ?? 1;
-        $data = $apiClient->getProvince($code, $depth);
-        $province = new self();
-        $province->setAttributes($data);
-        return $province;
-    }
+
+//    public static function fetchOne($code, $params = [])
+//    {
+//        $apiClient = \Yii::$app->provinceApiClient;
+//        $depth = $params['depth'] ?? 1;
+//        $data = $apiClient->getProvince($code, $depth);
+//        $province = new self();
+//        $province->setAttributes($data);
+//        return $province;
+//    }
 }

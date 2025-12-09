@@ -7,3 +7,14 @@ https://nominatim.openstreetmap.org/search?q={q}&format=jsonv2
 https://nominatim.openstreetmap.org/details?osmtype=R&osmid=19301119&format=json
 
 - trong đó thông tin osmtype và osmid lấy từ kết quả API search
+
+
+NOTE CẤU TRÚC CHUẨN THIẾT KẾ
+
+Controller
+    ↓
+Repository  (truy xuất dữ liệu – API hoặc DB)
+    ↓
+Service     (business logic, xử lý phức tạp)
+    ↓
+DataSource  (API Client hoặc ActiveRecord DB)

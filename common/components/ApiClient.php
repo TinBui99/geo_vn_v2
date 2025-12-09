@@ -6,6 +6,9 @@ use yii\base\Component;
 abstract class ApiClient extends Component
 {
     public $baseUrl;
+    const DEFAULT_DEPTH = 1;
+    const SHOW_DISTRICTS_DEPTH = 2;
+    const SHOW_WARDS_DEPTH = 3;
 
     public function init()
     {

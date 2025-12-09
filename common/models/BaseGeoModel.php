@@ -8,8 +8,7 @@
 namespace common\models;
 
 use yii\base\Model;
-
-abstract class BaseGeoModel extends Model
+class BaseGeoModel extends Model
 {
     public $name;
     public $code;
@@ -20,12 +19,6 @@ abstract class BaseGeoModel extends Model
     {
         return [
             [['name', 'code', 'codename', 'division_type'], 'safe'],
-//            [['code'], 'integer'],
-//            [['name', 'codename', 'division_type'], 'string'],
         ];
     }
-
-    abstract public static function fetchAll($params = []);
-
-    abstract public static function fetchOne($code, $params = []);
 }
