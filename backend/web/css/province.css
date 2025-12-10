@@ -89,3 +89,63 @@
         font-size: 13px;
     }
 }
+
+
+/* Ô chứa quận/huyện – làm nền nhẹ để tách biệt */
+.table td:nth-child(4) {
+    background: #f9fcff;
+}
+
+/* Nút toggle */
+.district-toggle {
+    cursor: pointer;
+    color: #228926;
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: inline-block;
+    font-size: 14px;
+    transition: color .15s ease;
+}
+
+.district-toggle:hover {
+    color: #07460a;
+}
+
+/* Icon mũi tên */
+.district-toggle .toggle-text::after {
+    content: " ▼";
+    font-size: 11px;
+    margin-left: 3px;
+}
+.district-toggle.open .toggle-text::after {
+    content: " ▲";
+}
+
+/* Danh sách district */
+.district-collapse {
+    display: none;
+    margin-top: 6px;
+    padding-left: 20px;
+    border-left: 2px solid #d5e4ff;
+}
+
+/* Style cho ul/li */
+.district-collapse li {
+    padding: 2px 0;
+    font-size: 13.5px;
+}
+
+/* Hover từng quận/huyện */
+.district-collapse li:hover {
+    color: #1480f1;
+}
+
+/* Responsive mobile */
+@media (max-width: 600px) {
+    .district-toggle {
+        font-size: 13px;
+    }
+    .district-collapse li {
+        font-size: 13px;
+    }
+}

@@ -12,7 +12,7 @@ use yii\helpers\VarDumper;
 class Province extends BaseGeoModel
 {
     public $phone_code;
-    public $districts;
+    public $districts; // các quận/huyện tương ứng của tỉnh thành hiện tại
 
     public function rules()
     {

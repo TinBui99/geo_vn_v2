@@ -7,7 +7,7 @@ class ProvinceApiClient extends ApiClient
 {
     public $baseUrl = 'https://provinces.open-api.vn/api/';
 
-    public function getProvinces($depth = 1)
+    public function getDistrictsOfAllProvinces($depth = 1)
     {
         $this->restrictDepth($depth);
         return $this->get('/', ['depth' => $depth]);

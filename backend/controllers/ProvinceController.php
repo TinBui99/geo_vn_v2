@@ -51,7 +51,7 @@ class ProvinceController extends Controller
     public function actionIndex()
     {
 //        $provinces = Province::fetchAll(['depth' => 2]);
-        $provinces = $this->provinceRepository->getAll(['depth' => ApiClient::SHOW_DISTRICTS_DEPTH]);
+        $provinces = $this->provinceRepository->getDistrictsOfAllProvinces(['depth' => ApiClient::SHOW_DISTRICTS_DEPTH]);
         return $this->render('index', ['provinces' => $provinces]);
     }
 

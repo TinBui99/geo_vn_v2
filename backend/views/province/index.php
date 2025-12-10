@@ -4,6 +4,7 @@
  * Date: 31/07/2025
  * Time: 9:44 AM
  */
+
 use yii\helpers\Html;
 
 /** @var $provinces array */
@@ -26,20 +27,46 @@ $this->registerCssFile('@web/css/province.css', ['depends' => [\backend\assets\A
                     <tr>
                         <th style="width: 5%;">Mã</th>
                         <th style="width: 25%;">Tên</th>
-                        <th style="width: 30%;">Cấp</th>
-                        <th style="width: 10%;">Thao tác</th>
+                        <th style="width: 10%;">Cấp</th>
+                        <th style="width: 25%;">Quận/huyện/thị xã</th>
                     </tr>
                     </thead>
                     <tbody>
                     <?php $count = 1; ?>
-                    <?php foreach ($provinces as $province): ?>
+                    <?php foreach ($provinces as $province):
+                        /** @var $province common\models\Province */
+                        ?>
                         <tr>
                             <td><?= Html::encode($count) ?></td>
                             <td><?= Html::encode($province->name) ?></td>
                             <td><?= Html::encode($province->division_type) ?></td>
-                            <td><?= Html::a('Xem quận/huyện', ['districts', 'provinceCode' => $province->code]) ?></td>
+                            <!--                            <td>-->
+                            <?php //= Html::a('Xem quận/huyện', ['districts', 'provinceCode' => $province->code])
+                            ?><!--</td>-->
+                            <td class="text-left">
+                                <?php
+                                //                            \yii\helpers\VarDumper::dump($province->districts,10,true);
+                                ?>
+                                <?php
+                                $collapseId = 'collapse-' . $province->code;
+                                ?>
+                                <div class="district-toggle" data-target="#<?= $collapseId ?>">
+                                    <span class="toggle-text">Xem danh sách (<?= count($province->districts) ?>)</span>
+                                </div>
+
+                                <ul id="<?= $collapseId ?>" class="district-collapse" style="list-style: none">
+                                    <?php foreach ($province->districts as $dis_index => $district):
+//                                        \yii\helpers\VarDumper::dump($district,10,true);
+                                        ?>
+                                        <li><?= $dis_index + 1 ?>. <?= Html::encode($district['name']) ?></li>
+                                    <?php endforeach;
+//                                    die();
+                                    ?>
+                                </ul>
+
+                            </td>
                         </tr>
-                    <?php $count++; ?>
+                        <?php $count++; ?>
                     <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -47,3 +74,20 @@ $this->registerCssFile('@web/css/province.css', ['depends' => [\backend\assets\A
         </div>
     </div>
 </div>
+
+<?php
+$js = <<<JS
+$('.district-toggle').on('click', function () {
+    var target = $($(this).data('target'));
+    var isOpen = target.is(':visible');
+
+    // Toggle collapse
+    target.slideToggle(180);
+
+    // Toggle arrow icon
+    $(this).toggleClass('open', !isOpen);
+});
+JS;
+
+$this->registerJs($js);
+?>
